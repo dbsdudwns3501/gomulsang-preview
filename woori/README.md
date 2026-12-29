@@ -87,7 +87,7 @@
 ## 5. 도메인·배포
 
 - canonical·og:url·og:image·JSON-LD `@id`·robots.txt `Sitemap`·sitemap.xml `<loc>`·llms.txt 링크 모두 **`https://xn--oy2b11v1ct8a.kr/`** 로 적용되어 있습니다. (요청 확정 도메인 `우리자원.kr` → 퓨니코드 `xn--oy2b11v1ct8a.kr`)
-- 미리보기(GitHub Pages): `https://dbsdudwns3501.github.io/gomulsang-preview/woori/` (페이지 자체는 index,follow)
+- 미리보기(GitHub Pages): `https://dbsdudwns3501.github.io/gomulsang-preview/woori/` (페이지 자체는 index,follow) — 배포 후 `/woori/`·`robots.txt`·`llms.txt`·`sitemap.xml`·`assets/*`(로고·파비콘·이미지 8장) 모두 HTTP 200 확인 (2026-12-29)
 - 배포 체크리스트:
   1. 사이트를 **HTTPS**로 서비스하고 `http://도메인`은 `https://도메인`으로 301 리다이렉트합니다.
   2. `index.html`을 도메인 루트(`/`)에 두고 `/robots.txt`, `/llms.txt`, `/sitemap.xml`, `/assets/img/og-cover.jpg`가 같은 루트 경로로 접근되는지 확인합니다.
@@ -99,7 +99,26 @@
 
 ## 6. 렌더 검증 (Playwright Chromium, 2026-12-29)
 
-__VERIFY_PLACEHOLDER__
+`1280×800`(데스크톱)과 `390×844`(모바일, DPR 2)로 **라이브 URL**(`https://dbsdudwns3501.github.io/gomulsang-preview/woori/`)에서 렌더 확인했습니다. (스크린샷: `downloads/gomulsang-woori-preview/`, 결과 JSON: 같은 폴더 `render-check-live.json`)
+
+| 항목 | 390px | 1280px |
+|---|---|---|
+| HTTP 상태 | 200 | 200 |
+| 콘솔 에러 / 페이지 에러 | 0 / 0 | 0 / 0 |
+| 실패 요청(HTTP 4xx·5xx·requestfailed) | 0 | 0 |
+| 가로 넘침 (`scrollWidth > clientWidth`) | 없음 (390 = 390) | 없음 (1280 = 1280) |
+| 깨진 이미지 | 0 / 8 | 0 / 8 |
+| 이미지 alt 누락 | 0 (로고 1장은 장식용 `alt=""`, 본문 이미지 7/7) | 같음 |
+| 표 · H1 · H2 · H3 | 표 2 · H1 1 · H2 8 · H3 15 | 같음 |
+| FAQ / 갤러리 / 품목 카드 / 버스 정류장 | 8 / 6 / 8 / 6 | 같음 |
+| `tel:` 링크 | 12곳 (`tel:0507-1458-2629` ×10, `tel:010-3977-2629` ×2) | 같음 |
+| JSON-LD | LocalBusiness+RecyclingCenter, WebSite, WebPage, Service×3, HowTo, FAQPage (파싱 성공) | 같음 |
+| meta description 길이 | 150자 | 같음 |
+| canonical / og:url / og:image | `https://xn--oy2b11v1ct8a.kr/` · `https://xn--oy2b11v1ct8a.kr/assets/img/og-cover.jpg` | 같음 |
+
+- Playwright 실행 환경: `LD_LIBRARY_PATH=/workspace/downloads/ehomes-preview/work/sysroot/usr/lib/x86_64-linux-gnu:/workspace/downloads/ehomes-preview/work/sysroot/lib/x86_64-linux-gnu`
+- `loading="lazy"` 갤러리 이미지는 스크롤 후 정상 로드(200)를 확인했습니다.
+- 루트 목록(1280px): HTTP 200 · 카드 8개(우리자원 카드 추가 확인) · 콘솔 에러 0 · 가로 넘침 없음 (`preview-index-full.png`)
 
 ---
 
