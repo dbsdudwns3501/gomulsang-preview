@@ -124,7 +124,7 @@ grep -rl "$OLD" . | xargs sed -i "s|$OLD|$NEW|g"
 
 ## 6. 렌더 검증 (Playwright Chromium, 2026-12-29)
 
-`1280×800`(데스크톱)과 `390×844`(모바일, DPR 2)로 확인했습니다. (스크린샷: `downloads/gomulsang-siheung-appliances-preview/`)
+`1280×800`(데스크톱)과 `390×844`(모바일, DPR 2)로 **라이브 URL**(`https://dbsdudwns3501.github.io/gomulsang-preview/siheung-appliances/`)을 확인했습니다. 결과 JSON: `downloads/gomulsang-siheung-appliances-preview/render-check-live.json` (스크린샷: 같은 폴더)
 
 | 항목 | 390px | 1280px |
 |---|---|---|
@@ -142,7 +142,7 @@ grep -rl "$OLD" . | xargs sed -i "s|$OLD|$NEW|g"
 | 헤더 높이 | 92px (2줄) | 73px (1줄) |
 | 보조 확인 1024px | — | 가로 넘침 없음(1024 = 1024), 헤더 2줄(100px) |
 
-- 로컬 검증 환경: Python `http.server` + Playwright Chromium (`LD_LIBRARY_PATH=/workspace/downloads/ehomes-preview/work/sysroot/usr/lib/x86_64-linux-gnu:/workspace/downloads/ehomes-preview/work/sysroot/lib/x86_64-linux-gnu`)
+- 검증 도구: Playwright Chromium (`LD_LIBRARY_PATH=/workspace/downloads/ehomes-preview/work/sysroot/usr/lib/x86_64-linux-gnu:/workspace/downloads/ehomes-preview/work/sysroot/lib/x86_64-linux-gnu`). 커밋 전 로컬 `http.server`에서도 같은 결과(에러 0·넘침 0·깨진 이미지 0)를 확인한 뒤 푸시했습니다.
 
 ---
 
