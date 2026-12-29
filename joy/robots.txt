@@ -54,4 +54,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://xn--sp5btlwc75b.kr/sitemap.xml
+Sitemap: https://xn--sp5btlwc75b.com/sitemap.xml

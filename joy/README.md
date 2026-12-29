@@ -10,9 +10,9 @@
 | 파일 | 용도 |
 |---|---|
 | `index.html` | 메인 페이지 (한국어, 모바일 390px 우선 + 데스크톱 1280px 반응형, CSS 인라인) |
-| `robots.txt` | AI 크롤러 전면 허용 (GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·PerplexityBot·Google-Extended·Yeti 등) · `Sitemap: https://xn--sp5btlwc75b.kr/sitemap.xml` |
+| `robots.txt` | AI 크롤러 전면 허용 (GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·PerplexityBot·Google-Extended·Yeti 등) · `Sitemap: https://xn--sp5btlwc75b.com/sitemap.xml` |
 | `llms.txt` | AI 검색엔진용 조이자원 핵심 요약 (상호·주소·전화·영업시간·품목·FAQ·버스 정류장·출처) |
-| `sitemap.xml` | 사이트맵 (`https://xn--sp5btlwc75b.kr/`, lastmod 2026-12-29) |
+| `sitemap.xml` | 사이트맵 (`https://xn--sp5btlwc75b.com/`, lastmod 2026-12-29) |
 | `assets/logo.svg` · `assets/favicon.svg` | 심볼 로고(육각 순환 + 다이아몬드 코어, 블루 `#1C69D4`) = 파비콘(같은 SVG). 헤더 좌측 34px(모바일 28px) + 탭 아이콘 |
 | `assets/img/*.jpg` | 조이자원 네이버 플레이스 공식 이미지에서 발췌한 사진 7장 (히어로 1 + OG 커버 1 + 갤러리 5) |
 
@@ -24,7 +24,7 @@
 |---|---|---|
 | 상호 | **조이자원** | 플레이스 홈 |
 | 카테고리 | **고물상** | 플레이스 홈 |
-| 도메인 | **조이자원.kr** — 퓨니코드 `xn--sp5btlwc75b.kr` (canonical·OG·JSON-LD·sitemap·robots·llms.txt 모두 `https://xn--sp5btlwc75b.kr/` 사용) | 플레이스 홈페이지(`http://조이자원.kr/`, landingUrl `http://xn--sp5btlwc75b.kr/`) |
+| 도메인 | **조이자원.com** — 퓨니코드 `xn--sp5btlwc75b.com` (canonical·OG·JSON-LD·sitemap·robots·llms.txt 모두 `https://xn--sp5btlwc75b.com/` 사용) | 2026-12-29 `.kr` → `.com` 일괄 치환. 기존 플레이스 등록 홈페이지는 `http://조이자원.kr/` (참고 메모 참조) |
 | 도로명 주소 | **인천 미추홀구 인주대로 268** | 플레이스 지도 데이터 (`roadAddress`) |
 | 지번 주소 | **인천광역시 미추홀구 용현동 3-5** | 플레이스 지도 데이터 (`address`) |
 | 찾아오는 길 | **용남시장 인근 도보 1~2분 거리** (소개 원문: 용남시장에서 도보 약 1분) | 플레이스 소개·지도 탭 |
@@ -75,20 +75,21 @@
   1. 갤러리 사진이 5장(템플릿 6장) — 공식 이미지에서 쓸 수 있는 실제 사진이 5장뿐이라 다른 업체 사진을 채워 넣지 않았습니다. 3열 그리드라 2행에 2장이 놓입니다.
   2. 버스 정류장 6곳(템플릿 5곳), About 사실 정보 7줄(찾아오는 길 추가)
   3. 푸터 첫 링크를 템플릿에 남아 있던 전화번호 자리표시자에서 `tel:010-5543-6725`로 수정
-  4. 페이지 하단 표기 날짜 2026-12-29, canonical 등 도메인은 조이자원.kr 퓨니코드로 적용됨(도메인 자리표시자 없음)
+  4. 페이지 하단 표기 날짜 2026-12-29, canonical 등 도메인은 조이자원.com 퓨니코드로 적용됨(도메인 자리표시자 없음)
 
 ---
 
 ## 5. 도메인·배포
 
-- canonical·og:url·og:image·JSON-LD `@id`·robots.txt `Sitemap`·sitemap.xml `<loc>`·llms.txt 링크 모두 **`https://xn--sp5btlwc75b.kr/`** 로 적용되어 있습니다. (플레이스에 등록된 홈페이지 `http://조이자원.kr/` → 퓨니코드 `http://xn--sp5btlwc75b.kr/`)
+- canonical·og:url·og:image·JSON-LD `@id`·robots.txt `Sitemap`·sitemap.xml `<loc>`·llms.txt 링크 모두 **`https://xn--sp5btlwc75b.com/`** 로 적용되어 있습니다.
+- **참고(도메인 치환)**: 네이버 플레이스에 등록되어 있던 기존 홈페이지 URL은 `http://조이자원.kr/`(구 `.kr` 도메인)이었습니다. 2026-12-29 요청에 따라 도메인을 `조이자원.com`(`xn--sp5btlwc75b.com`)으로 일괄 치환했습니다. 기존 `http://조이자원.kr/`가 플레이스 등록 URL이었다는 사실은 이 기록을 위해 남겨 둡니다. 실제 `.com` 도메인 연결·HTTPS 동작은 배포 후 별도 확인이 필요합니다.
 - 미리보기(GitHub Pages): `https://dbsdudwns3501.github.io/gomulsang-preview/joy/` (noindex 아님 — 페이지 자체는 index,follow이며, 미리보기 저장소는 GitHub Pages 기본 도메인)
-- **주의**: 플레이스에 등록된 `조이자원.kr`은 현재(2026-12-29) `http://`로만 연결되어 있어, 이 패키지를 실제 도메인 루트에 HTTPS로 올리면 canonical과 일치합니다. 배포 체크리스트:
+- **참고**: 기존 플레이스 등록 홈페이지 `http://조이자원.kr/`는 `http://`로만 연결되어 있었습니다. 새 `.com` 도메인은 HTTPS로 서비스하고 `http://도메인`은 `https://도메인`으로 301 리다이렉트해야 canonical과 일치합니다. 배포 체크리스트:
   1. 사이트를 **HTTPS**로 서비스하고 `http://도메인`은 `https://도메인`으로 301 리다이렉트합니다.
   2. `index.html`을 도메인 루트(`/`)에 두고 `/robots.txt`, `/llms.txt`, `/sitemap.xml`, `/assets/img/og-cover.jpg`가 같은 루트 경로로 접근되는지 확인합니다.
   3. `.txt`(text/plain; charset=utf-8), `.xml`(application/xml), `.svg`(image/svg+xml) MIME을 확인합니다.
   4. 네이버 서치어드바이저·Google Search Console에 사이트맵을 제출합니다.
-  5. 네이버 플레이스 홈페이지 URL은 이미 `조이자원.kr`로 연결되어 있습니다.
+  5. 네이버 플레이스 홈페이지 URL은 기존 `조이자원.kr`로 등록되어 있으므로, `.com` 도메인 연결 후 플레이스에도 `조이자원.com`으로 함께 변경합니다.
 
 ---
 
